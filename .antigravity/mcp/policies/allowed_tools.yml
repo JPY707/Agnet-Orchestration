@@ -1,0 +1,25 @@
+version: 1
+
+# Tool Permission Mapping (REQUIRED)
+# Replace placeholder tool names with the actual tools exposed by your Antigravity/MCP runtime.
+#
+# READ-ONLY: safe to run without approval
+# WRITE: requires HITL approval
+# DESTRUCTIVE: requires HITL + explicit confirmation
+
+tools:
+  read_only:
+    - "<actual_read_tool_1>"
+    - "<actual_read_tool_2>"
+
+  write_requires_hitl:
+    - "<actual_write_tool_1>"
+    - "<actual_write_tool_2>"
+
+  destructive_requires_hitl_and_confirmation:
+    - "<actual_destructive_tool_1>"
+
+notes:
+  - "After mapping, verify: external WRITE/deploy/delete cannot run without approval."
+notes:
+  - "TODO: Antigravity/MCP 런타임에서 실제 노출되는 tool name 확인 후 read/write/destructive로 매핑"
