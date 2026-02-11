@@ -1,0 +1,12 @@
+version: 1
+network:
+  allow_domains:
+    - "github.com"
+    - "registry.npmjs.org"
+    - "pypi.org"
+    - "docs.augmentcode.com"
+    - "agentskills.io"
+  deny_domains:
+    - "*"
+notes:
+  - "Default deny. Expand allow_domains intentionally per project."
