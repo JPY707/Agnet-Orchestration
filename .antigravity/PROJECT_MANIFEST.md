@@ -9,6 +9,9 @@
   - External WRITE / deploy / destructive / budget override → **HITL approval required**
 - Go Light, Run Deep:
   - Start with **Manifest + Memory**, then load skills/resources only when needed.
+- Primary Goal: Antigravity Agent Orchestration Master (범용 표준 운영체계) 구축/문서화/템플릿화
+- Secondary Goal: Demo workload로 OS 검증(제품 개발 아님)
+
 
 ---
 
