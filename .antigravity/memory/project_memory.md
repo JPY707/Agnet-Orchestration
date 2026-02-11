@@ -1,6 +1,10 @@
 # Project Memory (MUST READ FIRST)
 Last Updated: 2026-02-10
 
+- Pricing 섹션(Free/Pro/Team, Pro 강조) 추가 완료
+- 변경 파일: `app/page.tsx`, `app/components/pricing-section.tsx`
+- 검증: `npm run build` OK, `npm run dev`로 화면 확인 OK
+
 ## Current Focus
 - Next.js 기반 프로젝트 스캐폴딩 완료 + Antigravity OS Kit 결합 상태로 운영 표준 고정
 

@@ -1,6 +1,13 @@
 # Changelog (latest first)
 
 - Date: 2026-02-10
+- Summary: Add Pricing Section (Free/Pro/Team) + build/dev verification
+- Files:
+  - app/page.tsx
+  - app/components/pricing-section.tsx
+- Notes: Worked on feat/pricing-section; OS kit committed first, then pricing feature.
+
+- Date: 2026-02-10
 - Summary: Next.js 스캐폴딩 생성 + Antigravity OS Kit 복구 + build 검증 통과 + verification_standard 확정
 - Files:
   - package.json
