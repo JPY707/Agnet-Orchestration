@@ -1,4 +1,24 @@
+"use client";
+
+import { useState } from "react";
+import { PaymentModal } from "./payment-modal";
+
 export const PricingSection = () => {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<"Pro" | "Team">("Pro");
+
+  const handleCta = (planName: string) => {
+    if (planName === "Free") {
+      document
+        .getElementById("waitlist")
+        ?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    if (planName === "Pro" || planName === "Team") {
+      setSelectedPlan(planName as "Pro" | "Team");
+      setModalOpen(true);
+    }
+  };
   const plans = [
     {
       name: "Free",
@@ -56,11 +76,10 @@ export const PricingSection = () => {
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`flex flex-col p-6 bg-white dark:bg-black rounded-2xl border ${
-                plan.highlight
+              className={`flex flex-col p-6 bg-white dark:bg-black rounded-2xl border ${plan.highlight
                   ? "border-black dark:border-white shadow-lg scale-105 z-10"
                   : "border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
-              }`}
+                }`}
             >
               <div className="space-y-2">
                 <h3 className="text-2xl font-bold text-black dark:text-white">{plan.name}</h3>
@@ -92,11 +111,11 @@ export const PricingSection = () => {
                 ))}
               </ul>
               <button
-                className={`mt-8 w-full py-3 px-4 rounded-lg font-medium transition-colors ${
-                  plan.ctaStyle === "primary"
+                onClick={() => handleCta(plan.name)}
+                className={`mt-8 w-full py-3 px-4 rounded-lg font-medium transition-colors ${plan.ctaStyle === "primary"
                     ? "bg-black text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
                     : "bg-white text-black border border-zinc-200 hover:bg-zinc-50 dark:bg-black dark:text-white dark:border-zinc-800 dark:hover:bg-zinc-900"
-                }`}
+                  }`}
               >
                 {plan.cta}
               </button>
@@ -104,6 +123,12 @@ export const PricingSection = () => {
           ))}
         </div>
       </div>
+
+      <PaymentModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        plan={selectedPlan}
+      />
     </section>
   );
 };
