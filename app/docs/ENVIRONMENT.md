@@ -131,3 +131,13 @@ npm run build          # TypeScript + Next.js production build
 - [ ] Vercel 환경변수가 `Production` + `Preview` 모두 설정되어 있는지 확인
 - [ ] DB 비밀번호에 특수문자(`@`, `:`, `/`, `?`, `#`)가 있으면 URL-encoding 필요
 - [ ] `-`(하이픈)은 connection string에서 안전하게 사용 가능
+
+## 7. 결제 시스템 (PayPal)
+- **로컬/샌드박스**: `.env.local`에 `NEXT_PUBLIC_PAYPAL_CLIENT_ID` (Sandbox) 설정 필수.
+- **프로덕션**: `NEXT_PUBLIC_PAYPAL_CLIENT_ID` (Live) + `PAYPAL_CLIENT_SECRET` (Live)
+- **주의**: Secret 값은 절대 클라이언트 코드(`NEXT_PUBLIC_`)에 넣지 말 것.
+
+## 8. 인증 시스템 (Supabase Auth)
+- **필수 변수**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- **관리**: Supabase 대시보드 > Project Settings > API > Project URL / Anon Key 확인.
+- **Redirect URL**: 로컬(`http://localhost:3000/auth/callback`), 프로덕션(`https://YOUR_DOMAIN/auth/callback`)을 Supabase Auth 설정에 추가해야 로그인/회원가입이 정상 동작합니다.
