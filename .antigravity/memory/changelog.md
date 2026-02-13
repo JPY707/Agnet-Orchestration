@@ -1,5 +1,16 @@
 # Changelog (latest first)
 
+- Date: 2026-02-13
+- Summary: Add SEO Baseline (Metadata, Robots, Sitemap, OG Images)
+- Files:
+  - app/layout.tsx
+  - app/robots.ts
+  - app/sitemap.ts
+  - app/opengraph-image.tsx
+  - app/twitter-image.tsx
+  - .env.example
+- Notes: Implemented dynamic `NEXT_PUBLIC_SITE_URL` handling and `ImageResponse` for OG images.
+
 - Date: 2026-02-10
 - Summary: Add Pricing Section (Free/Pro/Team) + build/dev verification
 - Files:
