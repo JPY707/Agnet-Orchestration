@@ -28,12 +28,20 @@ export default function Home() {
             </p>
           </div>
 
-          <a
-            href="/docs"
-            className="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-white px-5 py-3 text-sm font-medium text-zinc-900 shadow-sm hover:bg-zinc-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-50 dark:hover:bg-white/10"
-          >
-            Open Docs →
-          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href="/docs"
+              className="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-white px-5 py-3 text-sm font-medium text-zinc-900 shadow-sm hover:bg-zinc-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-50 dark:hover:bg-white/10"
+            >
+              Open Docs →
+            </a>
+            <a
+              href="/login"
+              className="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-transparent px-5 py-3 text-sm font-medium text-zinc-900 hover:bg-zinc-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-50 dark:hover:bg-white/10"
+            >
+              Sign In
+            </a>
+          </div>
         </div>
 
         {/* Waitlist Section */}
