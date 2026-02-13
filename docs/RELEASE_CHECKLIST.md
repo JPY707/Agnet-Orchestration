@@ -1,16 +1,19 @@
 # Release Checklist
 
 ## Before Deploy (Check locally + Push)
+- [ ] **Type Check**: `npm run type-check` passing without errors.
 - [ ] **Lint Check**: `npm run lint` passing without errors.
 - [ ] **Build Check**: `npm run build` passing.
 - [ ] **Smoke Test**: `./scripts/smoke-local.sh` passing (Health, Waitlist, Payment status check).
+- [ ] **Integrated Verification**: `./scripts/verify-all.sh` passing (recommended for full validation).
 - [ ] **Env Check**: Ensure all required environment variables are set in Vercel Dashboard (`Production` + `Preview`).
-  - `DATABASE_URL`, `NEXT_PUBLIC_PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+  - `DATABASE_URL`, `NEXT_PUBLIC_PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `PAYPAL_API_URL`
 - [ ] **Lockfile**: Ensure `package-lock.json` is committed and up to date.
 - [ ] **Database**: Any schema changes pushed? (`npx prisma db push` via direct connection)
 
 ## After Deploy (Post-Deployment Verification)
-- [ ] **Smoke Prod**: `./scripts/smoke-prod.sh` passing.
+- [ ] **Environment Validation**: `curl https://your-url.vercel.app/api/health/env | jq .` returns `ok:true`.
+- [ ] **Smoke Prod**: `./scripts/smoke-prod.sh` passing (4/4 tests).
 - [ ] **Manual Sanity Check**:
   - Visit landing page (`/`)
   - Try submitting Waitlist form (if live)
